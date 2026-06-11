@@ -1,0 +1,296 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: #F7F9FB;
+}
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #FFFFFF;
+  padding: 16px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 22px;
+  color: #1E3A8A;
+}
+
+nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  font-size: 14px;
+  color: #4B5563;
+}
+
+nav a:hover {
+  color: #1D4ED8;
+}
+
+.page {
+  padding: 24px 40px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.page-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+  background: white;
+}
+.dataset-info {
+  background: #FFFFFF;
+  padding: 24px 32px;
+  margin: 20px auto 0;
+  max-width: 900px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dataset-info h1 {
+  margin-top: 0;
+  color: #1E3A8A;
+}
+
+.dataset-info ul {
+  margin-top: 12px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.dataset-chart {
+  background: #FFFFFF;
+  padding: 24px 32px;
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dataset-chart h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #111827;
+  font-size: 20px;
+}
+.page-image {
+  max-width: 80%;
+  height: auto;
+}
+.calc-card {
+  background: white;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 600px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.calc-card h2 {
+  color: #1E3A8A;
+  margin-bottom: 15px;
+}
+
+.calc-card label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.calc-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.calc-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #1D4ED8;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.calc-card button:hover {
+  background: #1E40AF;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #EFF6FF;
+  border-radius: 12px;
+}
+.calc-card {
+  background: #ffffff;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 650px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.calc-card h2 {
+  color: #1E3A8A;
+  margin-bottom: 15px;
+}
+
+.calc-card label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.calc-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.calc-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #1D4ED8;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.calc-card button:hover {
+  background: #1E40AF;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #EFF6FF;
+  border-radius: 12px;
+}
+.calc-card {
+  background: #ffffff;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 650px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.calc-card h2 {
+  color: #1E3A8A;
+  margin-bottom: 15px;
+}
+
+.calc-card label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.calc-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.calc-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #1D4ED8;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.calc-card button:hover {
+  background: #1E40AF;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #EFF6FF;
+  border-radius: 12px;
+}
+/* ---------------- MODEL COMPARISON PAGE STYLES ---------------- */
+
+.models-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 40px;
+}
+
+.model-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+  transition: transform 0.2s ease;
+}
+
+.model-card:hover {
+  transform: translateY(-5px);
+}
+
+.model-btn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+/* Insights page layout */
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 26px;
+  align-items: start;
+}
+
+.insights-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insights-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insight-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}

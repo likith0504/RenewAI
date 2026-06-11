@@ -1,0 +1,60 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F7F9FB"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1440" height="80" fill="#FFFFFF"/>
+  <text x="60" y="48" font-size="26" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    RenewAI
+  </text>
+
+  <!-- Navigation -->
+  <text x="260" y="48" font-size="15" font-family="Inter" fill="#1D4ED8">Dashboard</text>
+  <text x="340" y="48" font-size="15" font-family="Inter" fill="#6B7280">Daily</text>
+  <text x="420" y="48" font-size="15" font-family="Inter" fill="#6B7280">Weekly</text>
+  <text x="520" y="48" font-size="15" font-family="Inter" fill="#6B7280">Dataset</text>
+  <text x="620" y="48" font-size="15" font-family="Inter" fill="#6B7280">Models</text>
+  <text x="700" y="48" font-size="15" font-family="Inter" fill="#6B7280">Insights</text>
+
+  <!-- Page Title -->
+  <text x="60" y="140" font-size="36" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    Renewable Energy Dashboard
+  </text>
+
+  <text x="60" y="175" font-size="16" font-family="Inter" fill="#4B5563">
+    Overview of daily electricity generation across major renewable sources.
+  </text>
+
+  <!-- Summary Cards -->
+  <rect x="60" y="220" width="300" height="120" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="80" y="255" font-size="14" font-family="Inter" fill="#6B7280">Solar Output</text>
+  <text x="80" y="300" font-size="34" font-family="Inter" font-weight="700" fill="#F59E0B">4.8 MWh</text>
+
+  <rect x="390" y="220" width="300" height="120" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="410" y="255" font-size="14" font-family="Inter" fill="#6B7280">Wind Output</text>
+  <text x="410" y="300" font-size="34" font-family="Inter" font-weight="700" fill="#3B82F6">6.2 MWh</text>
+
+  <rect x="720" y="220" width="300" height="120" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="740" y="255" font-size="14" font-family="Inter" fill="#6B7280">Hydro Output</text>
+  <text x="740" y="300" font-size="34" font-family="Inter" font-weight="700" fill="#10B981">2.1 MWh</text>
+
+  <rect x="1050" y="220" width="300" height="120" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="1070" y="255" font-size="14" font-family="Inter" fill="#6B7280">Total Renewable</text>
+  <text x="1070" y="300" font-size="34" font-family="Inter" font-weight="700" fill="#1E3A8A">13.1 MWh</text>
+
+  <!-- Chart -->
+  <rect x="60" y="380" width="1280" height="440" rx="20" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="90" y="420" font-size="20" font-family="Inter" font-weight="600" fill="#111827">
+    Daily Power Output Curve
+  </text>
+
+  <polyline points="140,760 260,710 380,680 500,645 620,610 740,630 860,670 980,700 1100,720 1220,740"
+            fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Legend -->
+  <circle cx="1120" cy="420" r="6" fill="#3B82F6"/>
+  <text x="1135" y="424" font-size="13" font-family="Inter" fill="#3B82F6">Total Output</text>
+
+</svg>
+

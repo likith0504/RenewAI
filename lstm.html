@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LSTM Forecasting – RenewAI</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .content-box {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top-nav"><div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div></header>
+
+<main class="page" style="justify-content:center;">
+  <div class="content-box">
+
+    <h1 style="color:#1E40AF;">LSTM Neural Network</h1>
+    <p>
+      LSTMs (Long Short-Term Memory networks) are a type of recurrent neural
+      network designed to learn long-term dependencies in time-series data.
+    </p>
+
+    <h2>Why LSTM?</h2>
+    <ul>
+      <li>Captures long-range temporal patterns.</li>
+      <li>Handles non-linear renewable energy fluctuations.</li>
+      <li>Best for hourly, daily, and seasonal trends.</li>
+    </ul>
+
+    <h2>Inputs Used</h2>
+    <ul>
+      <li>Solar irradiance, temperature, humidity</li>
+      <li>Wind speed, direction</li>
+      <li>Hydro flow, pressure</li>
+    </ul>
+
+    <h2>Performance</h2>
+    <p><strong>RMSE:</strong> 0.89 &nbsp; | &nbsp; <strong>R²:</strong> 0.94</p>
+
+    <button onclick="location.href='models.html'" class="model-btn" style="background:#2563EB;">
+      Back to Models
+    </button>
+
+  </div>
+</main>
+
+</body>
+</html>

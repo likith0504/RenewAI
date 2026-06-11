@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI Model – Forecasting System</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .content-box {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+</header>
+
+<main class="page" style="justify-content:center;">
+
+  <div class="content-box">
+
+    <h1 style="color:#0D9488;">RenewAI Forecasting Model</h1>
+
+    <p>
+      The <strong>RenewAI Model</strong> is our custom-built deep learning system designed to perform
+      accurate dual-output forecasting:
+    </p>
+
+    <ul>
+      <li>🔆 <strong>Renewable Energy Generation (kW)</strong></li>
+      <li>⚡ <strong>Electricity Consumption (kWh)</strong></li>
+    </ul>
+
+    <h2>✨ Model Highlights</h2>
+    <ul>
+      <li>Multi-output neural network architecture</li>
+      <li>Trained on 500k+ augmented energy samples</li>
+      <li>Handles all renewable inputs (solar, wind, hydro, biomass)</li>
+      <li>Includes smart-home and environmental features</li>
+    </ul>
+
+    <h2>🔧 Inputs Used</h2>
+    <ul>
+      <li>Temperature, humidity, cloud cover</li>
+      <li>Wind speed, solar irradiance</li>
+      <li>EV load, battery storage, smart appliances</li>
+      <li>Market signals (grid frequency, carbon intensity)</li>
+      <li>Time features (hour, weekday, day, month)</li>
+    </ul>
+
+    <h2>🚀 Try the Live Model</h2>
+    <p>Click below to open the model hosted on HuggingFace.</p>
+
+    <!-- Main Predict Button -->
+    <button
+      class="model-btn"
+      style="background:#0F766E; margin-top:10px;"
+      onclick="window.open('https://huggingface.co/spaces/likith0504/mini_project', '_blank')">
+      🔮 Predict with RenewAI Model (HuggingFace)
+    </button>
+
+    <br><br><hr><br>
+
+    <!-- Back Button -->
+    <button onclick="location.href='models.html'" class="model-btn" style="background:#475569;">
+      ⬅ Back to Models Page
+    </button>
+
+  </div>
+
+</main>
+
+</body>
+</html>

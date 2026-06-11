@@ -1,0 +1,102 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F7F9FB"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1440" height="80" fill="#FFFFFF"/>
+  <text x="60" y="48" font-size="26" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    RenewAI
+  </text>
+
+  <!-- Navigation -->
+  <text x="260" y="48" font-size="15" font-family="Inter" fill="#6B7280">Home</text>
+  <text x="340" y="48" font-size="15" font-family="Inter" fill="#6B7280">Dashboard</text>
+  <text x="460" y="48" font-size="15" font-family="Inter" fill="#6B7280">Dataset</text>
+  <text x="540" y="48" font-size="15" font-family="Inter" fill="#1D4ED8">Weekly Forecast</text>
+  <text x="700" y="48" font-size="15" font-family="Inter" fill="#6B7280">Models</text>
+  <text x="780" y="48" font-size="15" font-family="Inter" fill="#6B7280">Insights</text>
+
+  <!-- Page Title -->
+  <text x="60" y="140" font-size="36" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    Weekly Renewable Energy Forecast
+  </text>
+
+  <text x="60" y="175" font-size="16" font-family="Inter" fill="#4B5563">
+    AI-enhanced weekly aggregated prediction of solar, wind, hydro and total generation.
+  </text>
+
+  <!-- Model Selector Tabs -->
+  <rect x="60" y="210" width="120" height="38" rx="12" fill="#1D4ED8"/>
+  <text x="92" y="235" font-size="15" font-family="Inter" fill="white">LSTM</text>
+
+  <rect x="190" y="210" width="160" height="38" rx="12" fill="#E0E7FF"/>
+  <text x="220" y="235" font-size="15" font-family="Inter" fill="#1D4ED8">Random Forest</text>
+
+  <rect x="360" y="210" width="120" height="38" rx="12" fill="#E0E7FF"/>
+  <text x="387" y="235" font-size="15" font-family="Inter" fill="#1D4ED8">Prophet</text>
+
+  <rect x="490" y="210" width="120" height="38" rx="12" fill="#E0E7FF"/>
+  <text x="515" y="235" font-size="15" font-family="Inter" fill="#1D4ED8">ARIMA</text>
+
+  <!-- Weekly Chart Container -->
+  <rect x="60" y="270" width="1320" height="450" rx="20" fill="#FFFFFF" stroke="#E5E7EB"/>
+
+  <text x="90" y="310" font-size="20" font-family="Inter" font-weight="600" fill="#111827">
+    Weekly Aggregated Renewable Energy Output
+  </text>
+
+  <text x="90" y="335" font-size="14" font-family="Inter" fill="#6B7280">
+    Comparison of predicted weekly totals using selected AI model.
+  </text>
+
+  <!-- Bar Chart (7 weeks) -->
+  <!-- Bars -->
+  <rect x="150" y="420" width="45" height="130" fill="#93C5FD"/>
+  <rect x="250" y="390" width="45" height="160" fill="#60A5FA"/>
+  <rect x="350" y="360" width="45" height="190" fill="#3B82F6"/>
+  <rect x="450" y="380" width="45" height="170" fill="#2563EB"/>
+  <rect x="550" y="340" width="45" height="210" fill="#1D4ED8"/>
+  <rect x="650" y="370" width="45" height="180" fill="#1E3A8A"/>
+  <rect x="750" y="400" width="45" height="150" fill="#1E40AF"/>
+
+  <!-- X Labels -->
+  <text x="155" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 1</text>
+  <text x="255" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 2</text>
+  <text x="355" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 3</text>
+  <text x="455" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 4</text>
+  <text x="555" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 5</text>
+  <text x="655" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 6</text>
+  <text x="755" y="570" font-size="13" font-family="Inter" fill="#6B7280">Week 7</text>
+
+  <!-- Y Axis -->
+  <text x="90" y="550" font-size="13" font-family="Inter" fill="#6B7280">0</text>
+  <text x="90" y="510" font-size="13" font-family="Inter" fill="#6B7280">50</text>
+  <text x="90" y="470" font-size="13" font-family="Inter" fill="#6B7280">100</text>
+  <text x="90" y="430" font-size="13" font-family="Inter" fill="#6B7280">150</text>
+  <text x="90" y="390" font-size="13" font-family="Inter" fill="#6B7280">200</text>
+
+  <!-- Model Metrics -->
+  <rect x="1020" y="310" width="320" height="140" rx="18" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="1050" y="350" font-size="18" font-family="Inter" font-weight="600" fill="#0C4A6E">
+    LSTM Model Performance
+  </text>
+
+  <text x="1050" y="380" font-size="14" font-family="Inter" fill="#0C4A6E">
+    RMSE: 0.89
+  </text>
+
+  <text x="1050" y="405" font-size="14" font-family="Inter" fill="#0C4A6E">
+    MAE: 0.72
+  </text>
+
+  <text x="1050" y="430" font-size="14" font-family="Inter" fill="#0C4A6E">
+    R² Score: 0.94
+  </text>
+
+  <!-- Notes -->
+  <text x="60" y="760" font-size="16" font-family="Inter" fill="#4B5563">
+    Weekly forecasts smooth out noise in the daily data and help in long-term grid planning.
+  </text>
+
+</svg>

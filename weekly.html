@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI – Weekly Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html">Insights</a>
+  </nav>
+</header>
+
+<main class="page" style="flex-direction: column; gap: 25px; align-items: center;">
+  
+  <section class="dataset-info">
+    <h1>Weekly Renewable Energy Pattern</h1>
+    <p>Upload the dataset to view weekly renewable generation trends.</p>
+
+    <label for="csvFile">Upload Dataset (CSV):</label>
+    <input type="file" id="csvFile" accept=".csv">
+    <button onclick="loadWeekly()">Load Weekly Data</button>
+  </section>
+
+  <section class="dataset-chart">
+    <h2>Total Weekly Renewable Generation (kW)</h2>
+    <canvas id="weeklyChart" width="700" height="350"></canvas>
+  </section>
+
+  <img src="assets/weeklyforecastpage.svg" class="page-image">
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let weeklyChartInstance = null;
+
+function loadWeekly() {
+  const file = document.getElementById('csvFile').files[0];
+  if (!file) return alert("Upload CSV first.");
+
+  Papa.parse(file, {
+    header: true,
+    dynamicTyping: true,
+    complete: results => {
+      const data = results.data;
+
+      let week = Array(7).fill(0);
+
+      data.forEach(row => {
+        if (row.weekday !== undefined && !isNaN(row.total_renewable_generation_kW)) {
+          week[row.weekday] += row.total_renewable_generation_kW;
+        }
+      });
+
+      plotWeekly(week);
+    }
+  });
+}
+
+function plotWeekly(weekData) {
+  const ctx = document.getElementById('weeklyChart').getContext('2d');
+
+  if (weeklyChartInstance) weeklyChartInstance.destroy();
+
+  weeklyChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [{
+        label: 'Total Renewable (kW)',
+        data: weekData,
+        backgroundColor: ['#3B82F6','#10B981','#F59E0B','#EF4444','#6366F1','#14B8A6','#D946EF']
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+</script>
+
+</body>
+</html>

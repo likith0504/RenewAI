@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar Forecasting – RenewAI</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .content-box {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+</header>
+
+<main class="page" style="justify-content:center;">
+  <div class="content-box">
+
+    <h1 style="color:#1E3A8A;">Solar Energy Forecasting</h1>
+    <p>
+      Solar forecasting predicts electricity generation from photovoltaic (PV) systems 
+      using environmental and meteorological factors.
+    </p>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li>Uses solar irradiance (W/m²) measurements.</li>
+      <li>Considers cloud cover, humidity, temperature, and time-of-day patterns.</li>
+      <li>LSTMs and Prophet models efficiently capture seasonal variations.</li>
+      <li>Short-term forecasts help improve grid stability and planning.</li>
+    </ul>
+
+    <h2>Algorithms Used</h2>
+    <ul>
+      <li><strong>Linear Regression:</strong> Good for simple sunlight patterns.</li>
+      <li><strong>Random Forest:</strong> Handles non-linear environmental effects.</li>
+      <li><strong>LSTM Neural Networks:</strong> Best for complex time-series forecasting.</li>
+    </ul>
+
+    <button onclick="location.href='index.html'" class="btn-primary" style="margin-top:20px;">
+      Back to Home
+    </button>
+
+  </div>
+</main>
+
+</body>
+</html>

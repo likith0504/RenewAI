@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RenewAI – Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- jsPDF for PDF receipt download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html" class="active">Insights</a>
+  </nav>
+</header>
+
+<main class="page" style="flex-direction: column; gap: 28px; align-items: center;">
+
+  <section style="width:100%; max-width:1200px;">
+    <h1 style="color:#1E3A8A; font-size:36px; margin: 8px 0 6px;">Insights & Analysis</h1>
+    <p style="color:#4B5563; font-size:18px; margin-bottom:18px;">
+      Visual summaries, quick calculators and key trends derived from renewable energy data patterns.
+    </p>
+  </section>
+
+  <!-- RENEWAI MODEL SECTION -->
+<section class="insight-card"
+         style="width:100%; max-width:1200px; text-align:center;">
+
+  <h2 style="margin-top:0; color:#1E3A8A;">
+    RenewAI Prediction Model
+  </h2>
+
+  <p style="margin:12px 0 20px; color:#4B5563;">
+    Access the deployed AI forecasting model hosted on Hugging Face and
+    generate renewable energy predictions in real time.
+  </p>
+
+  <button
+    class="model-btn"
+    onclick="window.open('https://huggingface.co/spaces/likith0504/mini_project', '_blank')"
+    style="
+      background:#1D4ED8;
+      color:white;
+      border:none;
+    ">
+    🚀 Predict with RenewAI Model
+</button>
+
+</section>
+
+  <!-- MAIN GRID -->
+  <section class="insights-grid" style="width:100%; max-width:1200px;">
+
+    <!-- LEFT COLUMN -->
+    <div class="insights-left">
+
+      <!-- CALCULATOR -->
+      <div class="calc-card">
+        <h2>Electricity Consumption Calculator</h2>
+
+        <label for="billInput">Enter monthly electricity bill (₹):</label>
+        <input type="number" id="billInput" placeholder="e.g., 1200">
+
+        <label for="unitPrice">Price per unit (₹/kWh):</label>
+        <input type="number" id="unitPrice" placeholder="8" min="0">
+
+        <button id="calcBtn">Calculate</button>
+
+        <div id="result" class="result-box" style="display:none; margin-top:12px;">
+          <h3>Your Energy Summary</h3>
+          <p><strong>Monthly Consumption:</strong> <span id="monthlyKwh"></span> kWh</p>
+          <p><strong>Daily Consumption:</strong> <span id="dailyKwh"></span> kWh/day</p>
+          <p><strong>Renewable Energy Used (26%):</strong> <span id="renewableKwh"></span> kWh</p>
+          <p><strong>Estimated CO₂ Avoided:</strong> <span id="co2"></span> kg CO₂</p>
+
+          <!-- PDF BUTTON -->
+          <button id="downloadPdfBtn" 
+            style="margin-top: 12px; width:100%; padding:12px; background:#059669; 
+                   border:none; color:white; border-radius:10px; cursor:pointer;">
+            Download Receipt (PDF)
+          </button>
+
+        </div>
+      </div>
+
+      <!-- KEY TRENDS & RECOMMENDATIONS -->
+      <div class="insight-card" style="margin-top:18px;">
+        <h3 style="margin-top:0;">Key Trends & Recommendations</h3>
+
+        <ul style="line-height:1.7; margin-top:12px;">
+          <li><strong>Solar generation peaks between 12 PM – 2 PM,</strong> contributing the largest share of daytime energy.</li>
+          <li><strong>Wind output shows moderate fluctuations</strong> but remains stable during early morning and late evening hours.</li>
+          <li><strong>Hydro energy remains the most consistent</strong> source, providing dependable baseline generation.</li>
+          <li><strong>Total renewable mix stays strong</strong> throughout most sunlight hours.</li>
+          <li><strong>Evening hours show a drop in renewable supply,</strong> increasing dependency on grid power.</li>
+        </ul>
+
+        <h3 style="margin-top:18px;">Recommendations</h3>
+        <ul style="line-height:1.7; margin-top:12px;">
+          <li>Shift heavy-use appliances to **12 PM – 3 PM** for maximum solar benefit.</li>
+          <li>Consider **home battery storage** to offset evening dips.</li>
+          <li>Use **timers and energy-saving settings** during low-renewable hours.</li>
+          <li>Industries can shift operations to solar peak hours for **8–15%** lower grid consumption.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="insights-right">
+
+      <div class="insight-card">
+        <h3>Quick Stats</h3>
+        <p style="margin: 6px 0;"><strong>Avg Solar:</strong> 4.8 MWh</p>
+        <p style="margin: 6px 0;"><strong>Avg Wind:</strong> 6.2 MWh</p>
+        <p style="margin: 6px 0;"><strong>Total:</strong> 13.1 MWh</p>
+      </div>
+
+      <div class="insight-card">
+        <h3>Download Insights Report</h3>
+        <p style="margin-bottom:10px;">PDF summary of trends & recommendations.</p>
+        <button id="downloadInsightsBtn" class="model-btn" style="background:#1D4ED8; width:100%; cursor:pointer;">
+        Download Insights Report (PDF)
+        </button>
+      </div>
+
+    </aside>
+  </section>
+
+</main>
+
+<script>
+/* ===== ORIGINAL CALCULATION (26% renewable share) ===== */
+document.getElementById('calcBtn').addEventListener('click', calculateEnergy);
+
+function calculateEnergy() {
+  const bill = parseFloat(document.getElementById("billInput").value);
+  const unitPrice = parseFloat(document.getElementById("unitPrice").value) || 8;
+
+  if (!bill || bill <= 0) {
+    alert("Please enter a valid bill amount.");
+    return;
+  }
+
+  const renewableShare = 0.26;
+
+  const monthlyKwh = bill / unitPrice;
+  const dailyKwh = monthlyKwh / 30;
+  const renewableKwh = monthlyKwh * renewableShare;
+  const co2Saved = renewableKwh * 0.82;
+
+  document.getElementById("monthlyKwh").innerText = monthlyKwh.toFixed(2);
+  document.getElementById("dailyKwh").innerText = dailyKwh.toFixed(2);
+  document.getElementById("renewableKwh").innerText = renewableKwh.toFixed(2);
+  document.getElementById("co2").innerText = co2Saved.toFixed(2);
+
+  document.getElementById("result").style.display = "block";
+}
+
+/* ===== PDF RECEIPT GENERATION ===== */
+document.getElementById("downloadPdfBtn").addEventListener("click", generatePDF);
+
+function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  const billAmount = document.getElementById("billInput").value;
+  const monthly = document.getElementById("monthlyKwh").innerText;
+  const daily = document.getElementById("dailyKwh").innerText;
+  const renewable = document.getElementById("renewableKwh").innerText;
+  const co2 = document.getElementById("co2").innerText;
+
+  // Header
+  pdf.setFontSize(20);
+  pdf.setTextColor(30, 58, 138);
+  pdf.text("Electricity Bill Receipt", 20, 20);
+  pdf.setLineWidth(0.5);
+  pdf.line(20, 25, 190, 25);
+
+  // Details
+  pdf.setFontSize(12);
+  pdf.setTextColor(0, 0, 0);
+  pdf.text(`Bill Amount (₹): ${billAmount}`, 20, 40);
+  pdf.text(`Monthly Consumption: ${monthly} kWh`, 20, 55);
+  pdf.text(`Daily Consumption: ${daily} kWh/day`, 20, 70);
+  pdf.text(`Renewable Energy Used (26%): ${renewable} kWh`, 20, 85);
+  pdf.text(`Estimated CO₂ Avoided: ${co2} kg`, 20, 100);
+
+  // Footer
+  pdf.setFontSize(10);
+  pdf.setTextColor(100);
+  pdf.text("Generated by RenewAI · Smart Energy Insights", 20, 125);
+
+  pdf.save("Electricity_Bill_Receipt.pdf");
+}
+/* ===== INSIGHTS REPORT PDF ===== */
+document.getElementById("downloadInsightsBtn").addEventListener("click", generateInsightsPDF);
+
+function generateInsightsPDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  // Title
+  pdf.setFontSize(20);
+  pdf.setTextColor(30, 58, 138);
+  pdf.text("Renewable Energy – Insights Report", 20, 20);
+
+  pdf.setLineWidth(0.5);
+  pdf.line(20, 25, 190, 25);
+
+  pdf.setFontSize(14);
+  pdf.setTextColor(0, 0, 0);
+  pdf.text("Key Trends", 20, 40);
+
+  pdf.setFontSize(11);
+  pdf.text("- Solar generation peaks between 12 PM – 2 PM.", 25, 50);
+  pdf.text("- Wind output fluctuates but is stable during early mornings & evenings.", 25, 60);
+  pdf.text("- Hydro energy is the most consistent renewable source.", 25, 70);
+  pdf.text("- Renewable mix remains strong during daylight hours.", 25, 80);
+  pdf.text("- Evenings show reduced renewable supply, increasing grid dependency.", 25, 90);
+
+  pdf.setFontSize(14);
+  pdf.text("Recommendations", 20, 110);
+
+  pdf.setFontSize(11);
+  pdf.text("- Use heavy appliances between 12 PM – 3 PM for max solar advantage.", 25, 120);
+  pdf.text("- Consider small home battery storage to offset evening dips.", 25, 130);
+  pdf.text("- Use timers and LED smart lighting during low-renewable hours.", 25, 140);
+  pdf.text("- Industries should align operations with solar peak hours.", 25, 150);
+
+  pdf.setFontSize(14);
+  pdf.text("Quick Stats", 20, 170);
+
+  pdf.setFontSize(11);
+  pdf.text("• Avg Solar: 4.8 MWh", 25, 180);
+  pdf.text("• Avg Wind: 6.2 MWh", 25, 190);
+  pdf.text("• Total Renewable: 13.1 MWh", 25, 200);
+
+  pdf.setFontSize(10);
+  pdf.setTextColor(80);
+  pdf.text("Generated by RenewAI – Smart Energy Insights", 20, 220);
+
+  pdf.save("Insights_Report.pdf");
+}
+
+</script>
+
+</body>
+</html>

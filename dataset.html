@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI – Dataset Summary</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html" class="active">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html">Insights</a>
+  </nav>
+</header>
+
+<main class="page" style="flex-direction: column; gap: 30px; align-items: center;">
+
+  <!-- TITLE -->
+  <section style="width:100%; max-width:1200px;">
+    <h1 style="color:#1E3A8A; font-size:32px;">Dataset Summary</h1>
+    <p style="color:#4B5563;">Overview of the renewable energy dataset: rows, columns, missing values, and statistics.</p>
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <section style="display:flex; gap:22px; width:100%; max-width:1200px;">
+
+    <div class="dataset-info">
+      <h3>Total Rows</h3>
+      <p id="rowsCount">–</p>
+    </div>
+
+    <div class="dataset-info">
+      <h3>Columns</h3>
+      <p id="columnsCount">–</p>
+    </div>
+
+    <div class="dataset-info">
+      <h3>Missing Values</h3>
+      <p id="missingCount">–</p>
+    </div>
+
+    <div class="dataset-info">
+      <h3>Date Range</h3>
+      <p id="dateRange">–</p>
+    </div>
+
+  </section>
+
+  <!-- SAMPLE TABLE -->
+  <section class="dataset-chart" style="width:100%; max-width:1200px;">
+    <h2>Sample of Daily Aggregated Dataset</h2>
+
+    <table id="sampleTable" style="width:100%; border-collapse:collapse; margin-top: 10px;">
+      <thead>
+        <tr style="background:#F1F5F9;">
+          <th>Date</th>
+          <th>Solar (MWh)</th>
+          <th>Wind (MWh)</th>
+          <th>Hydro (MWh)</th>
+          <th>Biomass (MWh)</th>
+          <th>Total Renewable (MWh)</th>
+        </tr>
+      </thead>
+      <tbody id="sampleBody">
+        <tr><td colspan="6" style="text-align:center; padding:12px;">Upload a CSV to display data</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- UPLOAD BUTTON -->
+  <button onclick="document.getElementById('csvFile').click()" 
+          style="padding:14px 32px; background:#1D4ED8; color:white; border:none; border-radius:10px; cursor:pointer; font-size:16px;">
+    Upload CSV
+  </button>
+
+  <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="loadDataset()">
+
+</main>
+
+<script>
+function loadDataset() {
+  const file = document.getElementById("csvFile").files[0];
+  if (!file) return;
+
+  Papa.parse(file, {
+    header: true,
+    dynamicTyping: true,
+    skipEmptyLines: true,
+    complete: function(results) {
+      const data = results.data;
+
+      // --- SUMMARY STATS ---
+      document.getElementById("rowsCount").innerText = data.length;
+      document.getElementById("columnsCount").innerText = Object.keys(data[0]).length;
+
+      // Missing value count
+      let missing = 0;
+      data.forEach(row => {
+        Object.values(row).forEach(val => {
+          if (val === null || val === "" || val === undefined) missing++;
+        });
+      });
+      document.getElementById("missingCount").innerText = missing;
+
+      // DATE RANGE (using tstp column)
+      let dates = data.map(r => r.tstp).filter(Boolean);
+      if (dates.length > 0) {
+        dates.sort((a,b) => new Date(a) - new Date(b));
+        document.getElementById("dateRange").innerText = `${dates[0]} — ${dates[dates.length - 1]}`;
+      }
+
+      // --- SAMPLE TABLE ---
+      const sampleBody = document.getElementById("sampleBody");
+      sampleBody.innerHTML = ""; // clear previous
+
+      const sampleRows = data.slice(0, 4); // first 4 rows
+
+      sampleRows.forEach(row => {
+        const tr = document.createElement("tr");
+
+        // DATE
+        const date = row.tstp || "–";
+
+        // Convert kW → MWh
+        const solar = row.solar_kW !== undefined ? (row.solar_kW / 1000).toFixed(3) : "–";
+        const wind = row.wind_kW !== undefined ? (row.wind_kW / 1000).toFixed(3) : "–";
+        const hydro = row.hydro_kW !== undefined ? (row.hydro_kW / 1000).toFixed(3) : "–";
+        const biomass = row.biomass_kW !== undefined ? (row.biomass_kW / 1000).toFixed(3) : "–";
+        const total = row.total_renewable_generation_kW !== undefined 
+                        ? (row.total_renewable_generation_kW / 1000).toFixed(3) 
+                        : "–";
+
+        tr.innerHTML = `
+          <td>${date}</td>
+          <td>${solar} MWh</td>
+          <td>${wind} MWh</td>
+          <td>${hydro} MWh</td>
+          <td>${biomass} MWh</td>
+          <td>${total} MWh</td>
+        `;
+
+        sampleBody.appendChild(tr);
+      });
+
+    }
+  });
+}
+</script>
+
+</body>
+</html>

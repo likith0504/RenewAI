@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI – Models Comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html">Insights</a>
+  </nav>
+</header>
+
+<main class="page" style="flex-direction: column; align-items: center;">
+
+  <h1 style="color:#1E3A8A; font-size: 32px;">AI Model Comparison</h1>
+  <p style="font-size: 18px; color:#555;">Compare forecasting performance across different machine learning models.</p>
+
+  <<div class="models-container">
+
+    <!-- RenewAI Model -->
+<div class="model-card" onclick="location.href='renewai_model.html'" style="cursor:pointer;">
+  <h2 style="color: #10B981;">RenewAI Model</h2>
+  <p>Our custom multi-output deep learning model for renewable generation and consumption forecasting.</p>
+  <p><strong>Outputs:</strong> Renewable kW & Electricity Consumption (kWh)</p>
+  <button class="model-btn" style="background: #10B981;">View Model</button>
+</div>
+
+  <!-- LSTM -->
+  <div class="model-card" onclick="location.href='lstm.html'" style="cursor:pointer;">
+    <h2 style="color:#1E40AF;">LSTM Neural Network</h2>
+    <p>Deep learning model for time-series with strong long-term memory.</p>
+    <p><strong>RMSE:</strong> 0.89 &nbsp; <strong>MAE:</strong> 0.72 &nbsp; <strong>R²:</strong> 0.94</p>
+    <button class="model-btn" style="background:#2563EB;">View Model</button>
+  </div>
+
+  <!-- Random Forest -->
+  <div class="model-card" onclick="location.href='random_forest.html'" style="cursor:pointer;">
+    <h2 style="color:#166534;">Random Forest</h2>
+    <p>Tree-based regression model for robust predictions.</p>
+    <p><strong>RMSE:</strong> 1.12 &nbsp; <strong>MAE:</strong> 0.95 &nbsp; <strong>R²:</strong> 0.89</p>
+    <button class="model-btn" style="background:#059669;">View Model</button>
+  </div>
+
+  <!-- Prophet -->
+  <div class="model-card" onclick="location.href='prophet.html'" style="cursor:pointer;">
+    <h2 style="color:#5B21B6;">Prophet Model</h2>
+    <p>Developed by Meta for seasonality and trend forecasting.</p>
+    <p><strong>RMSE:</strong> 1.46 &nbsp; <strong>MAE:</strong> 1.21 &nbsp; <strong>R²:</strong> 0.82</p>
+    <button class="model-btn" style="background:#7C3AED;">View Model</button>
+  </div>
+
+  <!-- ARIMA -->
+  <div class="model-card" onclick="location.href='arima.html'" style="cursor:pointer;">
+    <h2 style="color:#B91C1C;">ARIMA Model</h2>
+    <p>Classical time-series model for short-term forecasting.</p>
+    <p><strong>RMSE:</strong> 1.85 &nbsp; <strong>MAE:</strong> 1.42 &nbsp; <strong>R²:</strong> 0.77</p>
+    <button class="model-btn" style="background:#DC2626;">View Model</button>
+  </div>
+
+</div>
+
+</main>
+
+</body>
+</html>

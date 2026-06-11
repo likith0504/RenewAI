@@ -1,0 +1,79 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F7F9FB"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1440" height="80" fill="#FFFFFF"/>
+  <text x="60" y="48" font-size="26" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    RenewAI
+  </text>
+
+  <!-- Navigation -->
+  <text x="260" y="48" font-size="15" font-family="Inter" fill="#6B7280">Home</text>
+  <text x="340" y="48" font-size="15" font-family="Inter" fill="#6B7280">Dashboard</text>
+  <text x="460" y="48" font-size="15" font-family="Inter" fill="#6B7280">Dataset</text>
+  <text x="540" y="48" font-size="15" font-family="Inter" fill="#6B7280">Weekly</text>
+  <text x="630" y="48" font-size="15" font-family="Inter" fill="#6B7280">Models</text>
+  <text x="700" y="48" font-size="15" font-family="Inter" fill="#1D4ED8">Insights</text>
+
+  <!-- Title -->
+  <text x="60" y="140" font-size="36" font-family="Inter" font-weight="700" fill="#1E3A8A">
+    AI Insights &amp; Recommendations
+  </text>
+
+  <text x="60" y="175" font-size="16" font-family="Inter" fill="#4B5563">
+    Automatically generated insights from model predictions.
+  </text>
+
+  <!-- Insights Cards -->
+  <rect x="60" y="220" width="1320" height="260" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+
+  <text x="100" y="260" font-size="22" font-family="Inter" font-weight="600" fill="#111827">
+    Key Trends Identified
+  </text>
+
+  <rect x="100" y="290" width="560" height="60" rx="12" fill="#F0FDF4"/>
+  <text x="125" y="315" font-size="14" font-family="Inter" fill="#166534">Solar Peaks</text>
+  <text x="125" y="338" font-size="13" font-family="Inter" fill="#4B5563">
+    Solar output strongest 11 AM – 3 PM.
+  </text>
+
+  <rect x="680" y="290" width="560" height="60" rx="12" fill="#EFF6FF"/>
+  <text x="705" y="315" font-size="14" font-family="Inter" fill="#1E40AF">Wind Pattern</text>
+  <text x="705" y="338" font-size="13" font-family="Inter" fill="#4B5563">
+    Wind increases during night hours.
+  </text>
+
+  <rect x="100" y="360" width="560" height="60" rx="12" fill="#F3E8FF"/>
+  <text x="125" y="385" font-size="14" font-family="Inter" fill="#6D28D9">Weekly Stability</text>
+  <text x="125" y="408" font-size="13" font-family="Inter" fill="#4B5563">
+    Weekly smoothing reduces fluctuations.
+  </text>
+
+  <rect x="680" y="360" width="560" height="60" rx="12" fill="#FFF7ED"/>
+  <text x="705" y="385" font-size="14" font-family="Inter" fill="#9A3412">Hydro Variation</text>
+  <text x="705" y="408" font-size="13" font-family="Inter" fill="#4B5563">
+    Hydro varies with rainfall trends.
+  </text>
+
+  <!-- Recommendations -->
+  <rect x="60" y="520" width="1320" height="300" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+
+  <text x="100" y="565" font-size="22" font-family="Inter" font-weight="600" fill="#111827">
+    Recommendations
+  </text>
+
+  <rect x="100" y="600" width="560" height="60" rx="12" fill="#E0F2FE"/>
+  <text x="125" y="625" font-size="14" font-family="Inter" fill="#075985">Battery Storage</text>
+  <text x="125" y="648" font-size="13" font-family="Inter" fill="#4B5563">
+    Charge batteries during solar peaks.
+  </text>
+
+  <rect x="680" y="600" width="560" height="60" rx="12" fill="#FEF2F2"/>
+  <text x="705" y="625" font-size="14" font-family="Inter" fill="#991B1B">Load Shifting</text>
+  <text x="705" y="648" font-size="13" font-family="Inter" fill="#4B5563">
+    Move heavy loads to high-generation periods.
+  </text>
+
+</svg>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI – Daily Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html">Insights</a>
+  </nav>
+</header>
+
+<main class="page" style="flex-direction: column; gap: 25px; align-items: center;">
+  
+  <section class="dataset-info">
+    <h1>Daily Renewable Energy Pattern</h1>
+    <p>Upload the dataset to visualize hourly renewable generation.</p>
+
+    <label for="csvFile">Upload Dataset (CSV):</label>
+    <input type="file" id="csvFile" accept=".csv">
+    <button onclick="loadDaily()">Load Daily Data</button>
+  </section>
+
+  <section class="dataset-chart">
+    <h2>Hourly Renewable Generation (kW)</h2>
+    <canvas id="dailyChart" width="700" height="350"></canvas>
+  </section>
+
+  <img src="assets/daily.svg" class="page-image">
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let dailyChartInstance = null;
+
+function loadDaily() {
+  const file = document.getElementById('csvFile').files[0];
+  if (!file) return alert("Upload CSV first.");
+
+  Papa.parse(file, {
+    header: true,
+    dynamicTyping: true,
+    complete: results => {
+      const data = results.data;
+
+      let hourly = Array(24).fill(0);
+      let count = Array(24).fill(0);
+
+      data.forEach(row => {
+        if (row.hour !== undefined && !isNaN(row.total_renewable_generation_kW)) {
+          hourly[row.hour] += row.total_renewable_generation_kW;
+          count[row.hour] += 1;
+        }
+      });
+
+      let hourlyAvg = hourly.map((val, i) =>
+        count[i] === 0 ? 0 : val / count[i]
+      );
+
+      plotDaily(hourlyAvg);
+    }
+  });
+}
+
+function plotDaily(hourData) {
+  const ctx = document.getElementById('dailyChart').getContext('2d');
+
+  if (dailyChartInstance) dailyChartInstance.destroy();
+
+  dailyChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [...Array(24).keys()],
+      datasets: [{
+        label: 'Avg Renewable Gen (kW)',
+        data: hourData,
+        borderColor: '#3B82F6',
+        borderWidth: 2,
+        tension: 0.3,
+        fill: true,
+        backgroundColor: "rgba(59,130,246,0.2)"
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RenewAI – Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* --- Landing Page Custom Styles --- */
+
+    .hero-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px;
+      max-width: 1200px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .hero-left {
+      max-width: 540px;
+    }
+
+    .hero-title {
+      color: #1E3A8A;
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-subtext {
+      color: #4B5563;
+      font-size: 17px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-primary {
+      padding: 12px 26px;
+      background: #1D4ED8;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: #1E40AF;
+    }
+
+    .btn-secondary {
+      padding: 12px 26px;
+      background: #E0EAFF;
+      color: #1D4ED8;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #D6E2FF;
+    }
+
+    /* Right side forecast card */
+    .forecast-card {
+      width: 360px;
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .forecast-item {
+      text-align: center;
+      padding: 15px 0;
+      transition: 0.25s ease;
+    }
+
+    .forecast-item:hover {
+      transform: translateX(4px);
+    }
+
+    .forecast-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #F0F4FF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .forecast-title {
+      font-weight: 700;
+      color: #1E3A8A;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .forecast-desc {
+      color: #4B5563;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top-nav">
+  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">
+  RenewAI
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="daily.html">Daily</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="models.html">Models</a>
+    <a href="insights.html">Insights</a>
+  </nav>
+</header>
+
+
+<main class="page" style="display:flex; justify-content:center;">
+
+  <div class="hero-container">
+
+    <!-- LEFT SIDE CONTENT -->
+    <div class="hero-left">
+      <h1 class="hero-title">AI-Based Renewable Energy Forecasting</h1>
+
+      <p class="hero-subtext">
+        Accurate prediction of solar, wind, hydro and total energy generation  
+        using advanced machine learning and deep learning models.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="location.href='models.html'">Get Started</button>
+        <button class="btn-secondary" onclick="location.href='dashboard.html'">Open Dashboard</button>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE INTERACTIVE PANEL -->
+    <div class="forecast-card">
+
+      <<div class="forecast-item" onclick="location.href='solar.html'" style="cursor:pointer;">
+  <div class="forecast-icon">☀️</div>
+  <div class="forecast-title">Solar Forecasting</div>
+  <div class="forecast-desc">Predict generation using irradiance & temperature.</div>
+</div>
+
+<div class="forecast-item" onclick="location.href='wind.html'" style="cursor:pointer;">
+  <div class="forecast-icon">🌬️</div>
+  <div class="forecast-title">Wind Forecasting</div>
+  <div class="forecast-desc">Model wind speed, direction & atmospheric data.</div>
+</div>
+
+<div class="forecast-item" onclick="location.href='hydro.html'" style="cursor:pointer;">
+  <div class="forecast-icon">💧</div>
+  <div class="forecast-title">Hydro Forecasting</div>
+  <div class="forecast-desc">Predict flow-based hydroelectric output trends.</div>
+</div>
+
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
